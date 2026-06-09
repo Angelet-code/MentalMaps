@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "id": "map-qzm8cxwI",
+  "title": "Pulycort - Mapa mental operativo base",
+  "updatedAt": "2026-06-09T14:32:56.532Z",
+  "nodes": [
+    {
+      "id": "root",
+      "title": "Pulycort",
+      "notes": "Mapa operativo base de la empresa: modelo de negocio, formatos, produccion y venta.",
+      "color": "purple",
+      "width": 380
+    },
+    {
+      "id": "modelo-negocio",
+      "title": "Modelo de negocio",
+      "color": "green"
+    },
+    {
+      "id": "stock",
+      "title": "Trabajo en stock",
+      "color": "green"
+    },
+    {
+      "id": "bajo-demanda",
+      "title": "Trabajo bajo demanda",
+      "color": "green"
+    },
+    {
+      "id": "servicios-terceros",
+      "title": "Servicios a terceros",
+      "color": "green"
+    },
+    {
+      "id": "formatos",
+      "title": "Formatos",
+      "color": "teal"
+    },
+    {
+      "id": "bloque",
+      "title": "Bloque",
+      "color": "teal"
+    },
+    {
+      "id": "tabla",
+      "title": "Tabla",
+      "color": "teal"
+    },
+    {
+      "id": "losa",
+      "title": "Losa",
+      "color": "teal"
+    },
+    {
+      "id": "produccion",
+      "title": "Produccion",
+      "color": "blue"
+    },
+    {
+      "id": "recepcion-clasificacion",
+      "title": "Recepcion y clasificacion",
+      "color": "blue"
+    },
+    {
+      "id": "refuerzo",
+      "title": "Refuerzo",
+      "color": "blue"
+    },
+    {
+      "id": "pelo",
+      "title": "Pelo",
+      "color": "blue"
+    },
+    {
+      "id": "despunte",
+      "title": "Despunte",
+      "color": "blue"
+    },
+    {
+      "id": "cnc",
+      "title": "CNC",
+      "color": "blue"
+    },
+    {
+      "id": "aserrado",
+      "title": "Aserrado",
+      "color": "blue"
+    },
+    {
+      "id": "acabados",
+      "title": "Acabados",
+      "color": "blue"
+    },
+    {
+      "id": "corte-tablas",
+      "title": "Corte de tablas",
+      "color": "blue"
+    },
+    {
+      "id": "desperdicio",
+      "title": "Desperdicio",
+      "color": "blue"
+    },
+    {
+      "id": "embalaje",
+      "title": "Embalaje",
+      "color": "blue"
+    },
+    {
+      "id": "venta",
+      "title": "Venta y pedidos",
+      "color": "red"
+    },
+    {
+      "id": "solicitud",
+      "title": "Solicitud",
+      "color": "red"
+    },
+    {
+      "id": "presupuesto",
+      "title": "Presupuesto",
+      "color": "red"
+    },
+    {
+      "id": "aceptacion-pago",
+      "title": "Aceptacion y pago",
+      "color": "red"
+    },
+    {
+      "id": "op",
+      "title": "Orden de produccion",
+      "color": "red"
+    },
+    {
+      "id": "transporte",
+      "title": "Transporte",
+      "color": "red"
+    },
+    {
+      "id": "documentacion",
+      "title": "Documentacion",
+      "color": "red"
+    }
+  ],
+  "edges": [
+    {
+      "id": "root-modelo-negocio",
+      "source": "root",
+      "target": "modelo-negocio"
+    },
+    {
+      "id": "modelo-negocio-stock",
+      "source": "modelo-negocio",
+      "target": "stock"
+    },
+    {
+      "id": "modelo-negocio-bajo-demanda",
+      "source": "modelo-negocio",
+      "target": "bajo-demanda"
+    },
+    {
+      "id": "modelo-negocio-servicios-terceros",
+      "source": "modelo-negocio",
+      "target": "servicios-terceros"
+    },
+    {
+      "id": "root-formatos",
+      "source": "root",
+      "target": "formatos"
+    },
+    {
+      "id": "formatos-bloque",
+      "source": "formatos",
+      "target": "bloque"
+    },
+    {
+      "id": "formatos-tabla",
+      "source": "formatos",
+      "target": "tabla"
+    },
+    {
+      "id": "formatos-losa",
+      "source": "formatos",
+      "target": "losa"
+    },
+    {
+      "id": "root-produccion",
+      "source": "root",
+      "target": "produccion"
+    },
+    {
+      "id": "produccion-recepcion-clasificacion",
+      "source": "produccion",
+      "target": "recepcion-clasificacion"
+    },
+    {
+      "id": "produccion-refuerzo",
+      "source": "produccion",
+      "target": "refuerzo"
+    },
+    {
+      "id": "produccion-pelo",
+      "source": "produccion",
+      "target": "pelo"
+    },
+    {
+      "id": "produccion-despunte",
+      "source": "produccion",
+      "target": "despunte"
+    },
+    {
+      "id": "produccion-cnc",
+      "source": "produccion",
+      "target": "cnc"
+    },
+    {
+      "id": "produccion-aserrado",
+      "source": "produccion",
+      "target": "aserrado"
+    },
+    {
+      "id": "produccion-acabados",
+      "source": "produccion",
+      "target": "acabados"
+    },
+    {
+      "id": "produccion-corte-tablas",
+      "source": "produccion",
+      "target": "corte-tablas"
+    },
+    {
+      "id": "produccion-desperdicio",
+      "source": "produccion",
+      "target": "desperdicio"
+    },
+    {
+      "id": "produccion-embalaje",
+      "source": "produccion",
+      "target": "embalaje"
+    },
+    {
+      "id": "root-venta",
+      "source": "root",
+      "target": "venta"
+    },
+    {
+      "id": "venta-solicitud",
+      "source": "venta",
+      "target": "solicitud"
+    },
+    {
+      "id": "venta-presupuesto",
+      "source": "venta",
+      "target": "presupuesto"
+    },
+    {
+      "id": "venta-aceptacion-pago",
+      "source": "venta",
+      "target": "aceptacion-pago"
+    },
+    {
+      "id": "venta-op",
+      "source": "venta",
+      "target": "op"
+    },
+    {
+      "id": "venta-transporte",
+      "source": "venta",
+      "target": "transporte"
+    },
+    {
+      "id": "venta-documentacion",
+      "source": "venta",
+      "target": "documentacion"
+    }
+  ]
+}

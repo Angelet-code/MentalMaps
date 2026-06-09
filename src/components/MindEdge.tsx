@@ -22,9 +22,10 @@ export function MindEdge({
   sourceY,
   targetX,
   targetY,
+  markerEnd,
+  markerStart,
   selected,
   style,
-  ...edgeProps
 }: EdgeProps<FlowMindEdge>) {
   const path = createMindBranchPath(sourceX, sourceY, targetX, targetY)
   const edgeStyle = {
@@ -35,10 +36,11 @@ export function MindEdge({
 
   return (
     <BaseEdge
-      {...edgeProps}
       path={path}
       className={`mind-edge${selected ? ' mind-edge--selected' : ''}`}
       interactionWidth={20}
+      markerEnd={markerEnd}
+      markerStart={markerStart}
       style={edgeStyle}
     />
   )

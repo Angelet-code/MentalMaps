@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "id": "empresa-ai-first-nate",
+  "title": "Empresa AI First - estilo Nate",
+  "updatedAt": "2026-06-09T13:45:00.000Z",
+  "nodes": [
+    {
+      "id": "root",
+      "title": "Empresa AI First",
+      "notes": "Mapa vivo para entender la empresa como sistema: conocimiento interno, procesos, asistentes, automatizaciones, metricas y decisiones.",
+      "color": "purple",
+      "width": 380
+    },
+    {
+      "id": "conocimiento",
+      "title": "Base de conocimiento",
+      "notes": "Documentos, procedimientos, conversaciones, CRM, ERP, tickets, presupuestos, manuales y criterio experto.",
+      "color": "green"
+    },
+    { "id": "conocimiento-documentos", "title": "Documentos internos", "color": "green" },
+    { "id": "conocimiento-crm", "title": "CRM, clientes y oportunidades", "color": "green" },
+    { "id": "conocimiento-operaciones", "title": "Procesos y SOPs", "color": "green" },
+    { "id": "conocimiento-producto", "title": "Producto, servicios y precios", "color": "green" },
+    {
+      "id": "rag",
+      "title": "RAG empresarial",
+      "notes": "Capa para preguntar a la empresa con contexto, trazabilidad y fuentes antes de tomar decisiones.",
+      "color": "blue"
+    },
+    { "id": "rag-ingesta", "title": "Ingesta y limpieza", "color": "blue" },
+    { "id": "rag-vectores", "title": "Busqueda semantica", "color": "blue" },
+    { "id": "rag-citas", "title": "Respuestas con fuentes", "color": "blue" },
+    { "id": "rag-permisos", "title": "Permisos por rol", "color": "blue" },
+    {
+      "id": "asistentes",
+      "title": "Asistentes internos",
+      "notes": "Chatbots y copilotos por departamento para hacer accesible el conocimiento disperso.",
+      "color": "teal"
+    },
+    { "id": "asistentes-ventas", "title": "Copiloto comercial", "color": "teal" },
+    { "id": "asistentes-soporte", "title": "Soporte y FAQs", "color": "teal" },
+    { "id": "asistentes-direccion", "title": "Direccion y reporting", "color": "teal" },
+    { "id": "asistentes-operaciones", "title": "Operaciones y calidad", "color": "teal" },
+    {
+      "id": "automatizaciones",
+      "title": "Automatizaciones",
+      "notes": "Flujos repetibles donde la IA prepara, clasifica, resume o propone y una persona valida cuando hay riesgo.",
+      "color": "amber"
+    },
+    { "id": "automatizaciones-email", "title": "Email y respuestas", "color": "amber" },
+    { "id": "automatizaciones-extraccion", "title": "Extraccion de datos", "color": "amber" },
+    { "id": "automatizaciones-presupuestos", "title": "Presupuestos asistidos", "color": "amber" },
+    { "id": "automatizaciones-reuniones", "title": "Resumen de reuniones", "color": "amber" },
+    {
+      "id": "procesos",
+      "title": "Procesos clave",
+      "notes": "Donde se crea valor y conviene medir antes/despues: captacion, venta, entrega, soporte y administracion.",
+      "color": "red"
+    },
+    { "id": "procesos-lead", "title": "Lead -> oportunidad", "color": "red" },
+    { "id": "procesos-pedido", "title": "Pedido -> produccion", "color": "red" },
+    { "id": "procesos-incidencia", "title": "Incidencia -> aprendizaje", "color": "red" },
+    { "id": "procesos-finanzas", "title": "Facturacion y margen", "color": "red" },
+    {
+      "id": "gobierno",
+      "title": "Gobierno y seguridad",
+      "notes": "Reglas para usar IA sin perder control: datos sensibles, permisos, evaluaciones, versionado y revision humana.",
+      "color": "slate"
+    },
+    { "id": "gobierno-datos", "title": "Datos sensibles", "color": "slate" },
+    { "id": "gobierno-evals", "title": "Evaluaciones y calidad", "color": "slate" },
+    { "id": "gobierno-human", "title": "Human-in-the-loop", "color": "slate" },
+    { "id": "gobierno-costes", "title": "Costes y modelos", "color": "slate" },
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "notes": "Orden de implantacion: quick wins, pilotos por area, integraciones y medicion por impacto real.",
+      "color": "purple"
+    },
+    { "id": "roadmap-quickwins", "title": "Quick wins 2 semanas", "color": "purple" },
+    { "id": "roadmap-pilotos", "title": "Pilotos por area", "color": "purple" },
+    { "id": "roadmap-integraciones", "title": "Integraciones ERP/CRM", "color": "purple" },
+    { "id": "roadmap-metricas", "title": "KPIs de impacto", "color": "purple" }
+  ],
+  "edges": [
+    { "id": "root-conocimiento", "source": "root", "target": "conocimiento" },
+    { "id": "conocimiento-documentos", "source": "conocimiento", "target": "conocimiento-documentos" },
+    { "id": "conocimiento-crm", "source": "conocimiento", "target": "conocimiento-crm" },
+    { "id": "conocimiento-operaciones", "source": "conocimiento", "target": "conocimiento-operaciones" },
+    { "id": "conocimiento-producto", "source": "conocimiento", "target": "conocimiento-producto" },
+    { "id": "root-rag", "source": "root", "target": "rag" },
+    { "id": "rag-ingesta", "source": "rag", "target": "rag-ingesta" },
+    { "id": "rag-vectores", "source": "rag", "target": "rag-vectores" },
+    { "id": "rag-citas", "source": "rag", "target": "rag-citas" },
+    { "id": "rag-permisos", "source": "rag", "target": "rag-permisos" },
+    { "id": "root-asistentes", "source": "root", "target": "asistentes" },
+    { "id": "asistentes-ventas", "source": "asistentes", "target": "asistentes-ventas" },
+    { "id": "asistentes-soporte", "source": "asistentes", "target": "asistentes-soporte" },
+    { "id": "asistentes-direccion", "source": "asistentes", "target": "asistentes-direccion" },
+    { "id": "asistentes-operaciones", "source": "asistentes", "target": "asistentes-operaciones" },
+    { "id": "root-automatizaciones", "source": "root", "target": "automatizaciones" },
+    { "id": "automatizaciones-email", "source": "automatizaciones", "target": "automatizaciones-email" },
+    { "id": "automatizaciones-extraccion", "source": "automatizaciones", "target": "automatizaciones-extraccion" },
+    { "id": "automatizaciones-presupuestos", "source": "automatizaciones", "target": "automatizaciones-presupuestos" },
+    { "id": "automatizaciones-reuniones", "source": "automatizaciones", "target": "automatizaciones-reuniones" },
+    { "id": "root-procesos", "source": "root", "target": "procesos" },
+    { "id": "procesos-lead", "source": "procesos", "target": "procesos-lead" },
+    { "id": "procesos-pedido", "source": "procesos", "target": "procesos-pedido" },
+    { "id": "procesos-incidencia", "source": "procesos", "target": "procesos-incidencia" },
+    { "id": "procesos-finanzas", "source": "procesos", "target": "procesos-finanzas" },
+    { "id": "root-gobierno", "source": "root", "target": "gobierno" },
+    { "id": "gobierno-datos", "source": "gobierno", "target": "gobierno-datos" },
+    { "id": "gobierno-evals", "source": "gobierno", "target": "gobierno-evals" },
+    { "id": "gobierno-human", "source": "gobierno", "target": "gobierno-human" },
+    { "id": "gobierno-costes", "source": "gobierno", "target": "gobierno-costes" },
+    { "id": "root-roadmap", "source": "root", "target": "roadmap" },
+    { "id": "roadmap-quickwins", "source": "roadmap", "target": "roadmap-quickwins" },
+    { "id": "roadmap-pilotos", "source": "roadmap", "target": "roadmap-pilotos" },
+    { "id": "roadmap-integraciones", "source": "roadmap", "target": "roadmap-integraciones" },
+    { "id": "roadmap-metricas", "source": "roadmap", "target": "roadmap-metricas" }
+  ]
+}

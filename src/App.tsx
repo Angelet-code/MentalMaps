@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type MouseEvent as ReactMouseEvent,
@@ -27,10 +28,14 @@ import {
   FileJson,
   FolderOpen,
   GitBranch,
+  Info,
   Plus,
   Save,
+  Search,
+  Sparkles,
   Trash2,
   Workflow,
+  X,
 } from 'lucide-react'
 import { nanoid } from 'nanoid'
 import { createMap, getMap, listMaps, saveMap } from './api'
@@ -38,6 +43,7 @@ import { MindEdge } from './components/MindEdge'
 import { MindNode } from './components/MindNode'
 import {
   colorForIndex,
+  edgeHandlesForNodeGeometry,
   fromFlowState,
   hasMissingPositions,
   layoutMindMap,
@@ -70,6 +76,16 @@ type MenuState = {
   flowPosition?: { x: number; y: number }
 }
 
+type CtrlPanState = {
+  startClientX: number
+  startClientY: number
+  startViewport: {
+    x: number
+    y: number
+    zoom: number
+  }
+}
+
 function createDefaultMap(): MindMapFile {
   const id = `map-${nanoid(8)}`
   return {
@@ -91,6 +107,140 @@ function createDefaultMap(): MindMapFile {
   }
 }
 
+function createCompanyAiMap(): MindMapFile {
+  const id = `empresa-ai-${nanoid(8)}`
+  return {
+    version: 1,
+    id,
+    title: 'Mapa de empresa AI First',
+    updatedAt: new Date().toISOString(),
+    nodes: [
+      {
+        id: 'root',
+        title: 'Empresa AI First',
+        notes:
+          'Mapa vivo para entender la empresa como sistema: conocimiento, procesos, asistentes, automatizaciones, metricas y decisiones.',
+        color: 'purple',
+        width: 380,
+      },
+      {
+        id: 'conocimiento',
+        title: 'Base de conocimiento',
+        notes:
+          'Documentos, procedimientos, conversaciones, CRM, ERP, tickets, presupuestos, manuales y criterio experto.',
+        color: 'green',
+      },
+      { id: 'conocimiento-documentos', title: 'Documentos internos', color: 'green' },
+      { id: 'conocimiento-crm', title: 'CRM, clientes y oportunidades', color: 'green' },
+      { id: 'conocimiento-operaciones', title: 'Procesos y SOPs', color: 'green' },
+      { id: 'conocimiento-producto', title: 'Producto, servicios y precios', color: 'green' },
+      {
+        id: 'rag',
+        title: 'RAG empresarial',
+        notes:
+          'Capa para preguntar a la empresa con contexto, trazabilidad y fuentes antes de tomar decisiones.',
+        color: 'blue',
+      },
+      { id: 'rag-ingesta', title: 'Ingesta y limpieza', color: 'blue' },
+      { id: 'rag-vectores', title: 'Busqueda semantica', color: 'blue' },
+      { id: 'rag-citas', title: 'Respuestas con fuentes', color: 'blue' },
+      { id: 'rag-permisos', title: 'Permisos por rol', color: 'blue' },
+      {
+        id: 'asistentes',
+        title: 'Asistentes internos',
+        notes:
+          'Chatbots y copilotos por departamento para hacer accesible el conocimiento disperso.',
+        color: 'teal',
+      },
+      { id: 'asistentes-ventas', title: 'Copiloto comercial', color: 'teal' },
+      { id: 'asistentes-soporte', title: 'Soporte y FAQs', color: 'teal' },
+      { id: 'asistentes-direccion', title: 'Direccion y reporting', color: 'teal' },
+      { id: 'asistentes-operaciones', title: 'Operaciones y calidad', color: 'teal' },
+      {
+        id: 'automatizaciones',
+        title: 'Automatizaciones',
+        notes:
+          'Flujos repetibles donde la IA prepara, clasifica, resume o propone y una persona valida cuando hay riesgo.',
+        color: 'amber',
+      },
+      { id: 'automatizaciones-email', title: 'Email y respuestas', color: 'amber' },
+      { id: 'automatizaciones-extraccion', title: 'Extraccion de datos', color: 'amber' },
+      { id: 'automatizaciones-presupuestos', title: 'Presupuestos asistidos', color: 'amber' },
+      { id: 'automatizaciones-reuniones', title: 'Resumen de reuniones', color: 'amber' },
+      {
+        id: 'procesos',
+        title: 'Procesos clave',
+        notes:
+          'Donde se crea valor y conviene medir antes/despues: captacion, venta, entrega, soporte y administracion.',
+        color: 'red',
+      },
+      { id: 'procesos-lead', title: 'Lead -> oportunidad', color: 'red' },
+      { id: 'procesos-pedido', title: 'Pedido -> produccion', color: 'red' },
+      { id: 'procesos-incidencia', title: 'Incidencia -> aprendizaje', color: 'red' },
+      { id: 'procesos-finanzas', title: 'Facturacion y margen', color: 'red' },
+      {
+        id: 'gobierno',
+        title: 'Gobierno y seguridad',
+        notes:
+          'Reglas para usar IA sin perder control: datos sensibles, permisos, evaluaciones, versionado y revision humana.',
+        color: 'slate',
+      },
+      { id: 'gobierno-datos', title: 'Datos sensibles', color: 'slate' },
+      { id: 'gobierno-evals', title: 'Evaluaciones y calidad', color: 'slate' },
+      { id: 'gobierno-human', title: 'Human-in-the-loop', color: 'slate' },
+      { id: 'gobierno-costes', title: 'Costes y modelos', color: 'slate' },
+      {
+        id: 'roadmap',
+        title: 'Roadmap',
+        notes:
+          'Orden de implantacion: quick wins, pilotos por area, integraciones y medicion por impacto real.',
+        color: 'purple',
+      },
+      { id: 'roadmap-quickwins', title: 'Quick wins 2 semanas', color: 'purple' },
+      { id: 'roadmap-pilotos', title: 'Pilotos por area', color: 'purple' },
+      { id: 'roadmap-integraciones', title: 'Integraciones ERP/CRM', color: 'purple' },
+      { id: 'roadmap-metricas', title: 'KPIs de impacto', color: 'purple' },
+    ],
+    edges: [
+      { id: 'root-conocimiento', source: 'root', target: 'conocimiento' },
+      { id: 'conocimiento-documentos', source: 'conocimiento', target: 'conocimiento-documentos' },
+      { id: 'conocimiento-crm', source: 'conocimiento', target: 'conocimiento-crm' },
+      { id: 'conocimiento-operaciones', source: 'conocimiento', target: 'conocimiento-operaciones' },
+      { id: 'conocimiento-producto', source: 'conocimiento', target: 'conocimiento-producto' },
+      { id: 'root-rag', source: 'root', target: 'rag' },
+      { id: 'rag-ingesta', source: 'rag', target: 'rag-ingesta' },
+      { id: 'rag-vectores', source: 'rag', target: 'rag-vectores' },
+      { id: 'rag-citas', source: 'rag', target: 'rag-citas' },
+      { id: 'rag-permisos', source: 'rag', target: 'rag-permisos' },
+      { id: 'root-asistentes', source: 'root', target: 'asistentes' },
+      { id: 'asistentes-ventas', source: 'asistentes', target: 'asistentes-ventas' },
+      { id: 'asistentes-soporte', source: 'asistentes', target: 'asistentes-soporte' },
+      { id: 'asistentes-direccion', source: 'asistentes', target: 'asistentes-direccion' },
+      { id: 'asistentes-operaciones', source: 'asistentes', target: 'asistentes-operaciones' },
+      { id: 'root-automatizaciones', source: 'root', target: 'automatizaciones' },
+      { id: 'automatizaciones-email', source: 'automatizaciones', target: 'automatizaciones-email' },
+      { id: 'automatizaciones-extraccion', source: 'automatizaciones', target: 'automatizaciones-extraccion' },
+      { id: 'automatizaciones-presupuestos', source: 'automatizaciones', target: 'automatizaciones-presupuestos' },
+      { id: 'automatizaciones-reuniones', source: 'automatizaciones', target: 'automatizaciones-reuniones' },
+      { id: 'root-procesos', source: 'root', target: 'procesos' },
+      { id: 'procesos-lead', source: 'procesos', target: 'procesos-lead' },
+      { id: 'procesos-pedido', source: 'procesos', target: 'procesos-pedido' },
+      { id: 'procesos-incidencia', source: 'procesos', target: 'procesos-incidencia' },
+      { id: 'procesos-finanzas', source: 'procesos', target: 'procesos-finanzas' },
+      { id: 'root-gobierno', source: 'root', target: 'gobierno' },
+      { id: 'gobierno-datos', source: 'gobierno', target: 'gobierno-datos' },
+      { id: 'gobierno-evals', source: 'gobierno', target: 'gobierno-evals' },
+      { id: 'gobierno-human', source: 'gobierno', target: 'gobierno-human' },
+      { id: 'gobierno-costes', source: 'gobierno', target: 'gobierno-costes' },
+      { id: 'root-roadmap', source: 'root', target: 'roadmap' },
+      { id: 'roadmap-quickwins', source: 'roadmap', target: 'roadmap-quickwins' },
+      { id: 'roadmap-pilotos', source: 'roadmap', target: 'roadmap-pilotos' },
+      { id: 'roadmap-integraciones', source: 'roadmap', target: 'roadmap-integraciones' },
+      { id: 'roadmap-metricas', source: 'roadmap', target: 'roadmap-metricas' },
+    ],
+  }
+}
+
 function createFlowEdge(
   connection: Connection | { source: string; target: string; sourceHandle?: string | null; targetHandle?: string | null },
 ): FlowMindEdge {
@@ -105,6 +255,15 @@ function createFlowEdge(
       stroke: 'rgba(124, 124, 128, 0.38)',
       strokeWidth: 2.2,
     },
+  }
+}
+
+function flowNodeGeometry(node?: FlowMindNode) {
+  if (!node) return undefined
+
+  return {
+    position: node.position,
+    width: node.data.width,
   }
 }
 
@@ -151,16 +310,38 @@ function MindMapEditor() {
   const [mapTitle, setMapTitle] = useState('MentalMap')
   const [mapsOpen, setMapsOpen] = useState(false)
   const [menu, setMenu] = useState<MenuState | null>(null)
+  const [activeNodeId, setActiveNodeId] = useState<string | null>(null)
+  const [searchQuery, setSearchQuery] = useState('')
   const [dirty, setDirty] = useState(false)
   const [status, setStatus] = useState('Listo')
   const [loading, setLoading] = useState(true)
+  const [isCtrlPanning, setIsCtrlPanning] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const ctrlPanRef = useRef<CtrlPanState | null>(null)
+  const ctrlPanCleanupRef = useRef<(() => void) | null>(null)
   const { fitView, getViewport, screenToFlowPosition, setViewport } =
     useReactFlow<FlowMindNode, FlowMindEdge>()
 
   const selectedNode = menu?.nodeId
     ? nodes.find((node) => node.id === menu.nodeId)
     : undefined
+  const activeNode = activeNodeId ? nodes.find((node) => node.id === activeNodeId) : undefined
+  const normalizedSearch = searchQuery.trim().toLocaleLowerCase()
+  const visibleNodes = useMemo(
+    () =>
+      nodes.map((node) => {
+        const haystack = `${node.data.title} ${node.data.notes ?? ''}`.toLocaleLowerCase()
+        const isDimmed = normalizedSearch.length > 0 && !haystack.includes(normalizedSearch)
+        return {
+          ...node,
+          style: {
+            ...node.style,
+            opacity: isDimmed ? 0.18 : 1,
+          },
+        }
+      }),
+    [nodes, normalizedSearch],
+  )
 
   const refreshMaps = useCallback(async () => {
     const nextMaps = await listMaps()
@@ -177,6 +358,17 @@ function MindMapEditor() {
     setDirty(true)
   }, [])
 
+  const updateNodeNotes = useCallback((id: string, notes: string) => {
+    setNodes((currentNodes) =>
+      currentNodes.map((node) =>
+        node.id === id
+          ? { ...node, data: { ...node.data, notes: notes.trim() || undefined } }
+          : node,
+      ),
+    )
+    setDirty(true)
+  }, [])
+
   const loadMap = useCallback(
     async (id: string) => {
       setLoading(true)
@@ -187,10 +379,11 @@ function MindMapEditor() {
       setCurrentMap(readyMap)
       setMapTitle(readyMap.title)
       setNodes(toFlowNodes(readyMap, updateNodeTitle))
-      setEdges(toFlowEdges(readyMap.edges))
+      setEdges(toFlowEdges(readyMap.edges, readyMap.nodes))
       setDirty(false)
       setMapsOpen(false)
       setMenu(null)
+      setActiveNodeId(null)
       setStatus('Listo')
       setLoading(false)
 
@@ -235,6 +428,66 @@ function MindMapEditor() {
     }
   }, [loadMap, refreshMaps])
 
+  useEffect(() => {
+    return () => {
+      ctrlPanCleanupRef.current?.()
+    }
+  }, [])
+
+  const onCanvasMouseDownCapture = useCallback(
+    (event: ReactMouseEvent<Element>) => {
+      if (!event.ctrlKey || event.button !== 0) return
+
+      const target = event.target
+      if (!(target instanceof Element)) return
+      if (
+        target.closest(
+          '.react-flow__node, .react-flow__edge, .react-flow__handle, .react-flow__controls, .react-flow__minimap',
+        )
+      ) {
+        return
+      }
+
+      event.preventDefault()
+      event.stopPropagation()
+
+      ctrlPanCleanupRef.current?.()
+      ctrlPanRef.current = {
+        startClientX: event.clientX,
+        startClientY: event.clientY,
+        startViewport: getViewport(),
+      }
+      setIsCtrlPanning(true)
+
+      const handleMouseMove = (moveEvent: MouseEvent) => {
+        const drag = ctrlPanRef.current
+        if (!drag) return
+
+        moveEvent.preventDefault()
+        setViewport({
+          x: drag.startViewport.x + moveEvent.clientX - drag.startClientX,
+          y: drag.startViewport.y + moveEvent.clientY - drag.startClientY,
+          zoom: drag.startViewport.zoom,
+        })
+      }
+
+      const stopCtrlPan = () => {
+        ctrlPanRef.current = null
+        setIsCtrlPanning(false)
+        window.removeEventListener('mousemove', handleMouseMove)
+        window.removeEventListener('mouseup', stopCtrlPan)
+        window.removeEventListener('blur', stopCtrlPan)
+        ctrlPanCleanupRef.current = null
+      }
+
+      window.addEventListener('mousemove', handleMouseMove, { passive: false })
+      window.addEventListener('mouseup', stopCtrlPan)
+      window.addEventListener('blur', stopCtrlPan)
+      ctrlPanCleanupRef.current = stopCtrlPan
+    },
+    [getViewport, setViewport],
+  )
+
   const addNodeAt = useCallback(
     (position: { x: number; y: number }, parentId?: string) => {
       const parent = parentId ? nodes.find((node) => node.id === parentId) : undefined
@@ -253,10 +506,15 @@ function MindMapEditor() {
       }
 
       setNodes((currentNodes) => [...currentNodes, nextNode])
+      setActiveNodeId(id)
       if (parentId) {
         setEdges((currentEdges) => [
           ...currentEdges,
-          createFlowEdge({ source: parentId, target: id }),
+          createFlowEdge({
+            source: parentId,
+            target: id,
+            ...edgeHandlesForNodeGeometry(flowNodeGeometry(parent), flowNodeGeometry(nextNode)),
+          }),
         ])
       }
       setDirty(true)
@@ -270,10 +528,29 @@ function MindMapEditor() {
       const parent = nodes.find((node) => node.id === nodeId)
       if (!parent) return
 
+      const root = nodes.find((node) => node.id === 'root')
+      const parentWidth = parent.data.width ?? 340
+      const childWidth = parent.data.width ?? 340
+      const parentCenterX = parent.position.x + parentWidth / 2
+      const rootCenterX = root
+        ? root.position.x + (root.data.width ?? 340) / 2
+        : parentCenterX
       const siblingCount = edges.filter((edge) => edge.source === nodeId).length
+      const direction =
+        parent.id === 'root'
+          ? siblingCount % 2 === 0
+            ? 1
+            : -1
+          : parentCenterX < rootCenterX
+            ? -1
+            : 1
+
       addNodeAt(
         {
-          x: parent.position.x + (parent.data.width ?? 340) + 160,
+          x:
+            direction > 0
+              ? parent.position.x + parentWidth + 160
+              : parent.position.x - childWidth - 160,
           y: parent.position.y + siblingCount * 78,
         },
         nodeId,
@@ -304,6 +581,7 @@ function MindMapEditor() {
       }
 
       setNodes((currentNodes) => [...currentNodes, nextNode])
+      setActiveNodeId(id)
       setDirty(true)
       setMenu(null)
     },
@@ -316,6 +594,7 @@ function MindMapEditor() {
       currentEdges.filter((edge) => edge.source !== nodeId && edge.target !== nodeId),
     )
     setDirty(true)
+    setActiveNodeId((current) => (current === nodeId ? null : current))
     setMenu(null)
   }, [])
 
@@ -341,7 +620,7 @@ function MindMapEditor() {
     const organized = layoutMindMap(sourceMap)
     setCurrentMap(organized)
     setNodes(toFlowNodes(organized, updateNodeTitle))
-    setEdges(toFlowEdges(organized.edges))
+    setEdges(toFlowEdges(organized.edges, organized.nodes))
     setDirty(true)
     setStatus('Mapa organizado')
     window.setTimeout(() => fitView({ padding: 0.22, duration: 260 }), 80)
@@ -367,6 +646,12 @@ function MindMapEditor() {
 
   const createBlank = useCallback(async () => {
     const created = await createMap(createDefaultMap())
+    await refreshMaps()
+    await loadMap(created.id)
+  }, [loadMap, refreshMaps])
+
+  const createCompanyTemplate = useCallback(async () => {
+    const created = await createMap(createCompanyAiMap())
     await refreshMaps()
     await loadMap(created.id)
   }, [loadMap, refreshMaps])
@@ -479,6 +764,10 @@ function MindMapEditor() {
             <FolderOpen size={18} />
             <span>Mapas</span>
           </button>
+          <button type="button" onClick={createCompanyTemplate}>
+            <Sparkles size={18} />
+            <span>Plantilla IA</span>
+          </button>
           <button type="button" onClick={() => fileInputRef.current?.click()}>
             <FileJson size={18} />
             <span>Importar JSON</span>
@@ -491,6 +780,21 @@ function MindMapEditor() {
           </span>
         </div>
       </header>
+
+      <div className="search-box" onClick={(event) => event.stopPropagation()}>
+        <Search size={17} />
+        <input
+          value={searchQuery}
+          onChange={(event) => setSearchQuery(event.target.value)}
+          placeholder="Buscar en el mapa"
+          aria-label="Buscar en el mapa"
+        />
+        {searchQuery ? (
+          <button type="button" onClick={() => setSearchQuery('')} aria-label="Limpiar busqueda">
+            <X size={15} />
+          </button>
+        ) : null}
+      </div>
 
       <input
         ref={fileInputRef}
@@ -538,16 +842,19 @@ function MindMapEditor() {
       <section className="canvas-wrap">
         {loading ? <div className="loading">Cargando MentalMap</div> : null}
         <ReactFlow
-          nodes={nodes}
+          className={isCtrlPanning ? 'is-ctrl-panning' : undefined}
+          nodes={visibleNodes}
           edges={edges}
           nodeTypes={nodeTypes}
           edgeTypes={edgeTypes}
+          onMouseDownCapture={onCanvasMouseDownCapture}
           onNodesChange={onNodesChange}
           onEdgesChange={onEdgesChange}
           onConnect={onConnect}
           onDoubleClick={onPaneDoubleClick}
           onNodeContextMenu={onNodeContextMenu}
           onPaneContextMenu={onPaneContextMenu}
+          onNodeClick={(_, node) => setActiveNodeId(node.id)}
           onPaneClick={() => setMenu(null)}
           fitView
           minZoom={0.08}
@@ -620,6 +927,53 @@ function MindMapEditor() {
             </button>
           )}
         </div>
+      ) : null}
+
+      {activeNode ? (
+        <aside className="detail-panel" onClick={(event) => event.stopPropagation()}>
+          <div className="detail-panel__header">
+            <div>
+              <span>Contexto del nodo</span>
+              <strong>{activeNode.data.title}</strong>
+            </div>
+            <button type="button" onClick={() => setActiveNodeId(null)} aria-label="Cerrar panel">
+              <X size={17} />
+            </button>
+          </div>
+
+          <label className="field">
+            <span>Titulo</span>
+            <input
+              value={activeNode.data.title}
+              onChange={(event) => updateNodeTitle(activeNode.id, event.target.value)}
+            />
+          </label>
+
+          <label className="field">
+            <span>Notas</span>
+            <textarea
+              value={activeNode.data.notes ?? ''}
+              onChange={(event) => updateNodeNotes(activeNode.id, event.target.value)}
+              placeholder="Contexto, fuentes, decisiones, riesgos o siguiente accion..."
+            />
+          </label>
+
+          <div className="detail-actions">
+            <button type="button" onClick={() => createChild(activeNode.id)}>
+              <Plus size={16} />
+              <span>Rama</span>
+            </button>
+            <button type="button" onClick={organizeMap}>
+              <Workflow size={16} />
+              <span>Ordenar</span>
+            </button>
+          </div>
+
+          <div className="panel-hint">
+            <Info size={15} />
+            <span>El mapa se guarda como JSON local y puede enriquecerse desde Codex.</span>
+          </div>
+        </aside>
       ) : null}
     </main>
   )

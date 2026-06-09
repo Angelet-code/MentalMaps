@@ -64,6 +64,14 @@ Codex can create or edit files in `maps/*.mindmap.json`. The app reads these fil
 
 - Prefer stable, readable ids like `root`, `ventas`, `ventas-crm`.
 - Keep one central root and branch outward.
+- Every non-root node must have an incoming edge.
+- Never generate placeholder titles like `Nodo 1`, `Nodo 2`, or `Tema 3`.
 - Omit `position` for generated maps unless exact placement matters.
 - Use colors by branch, not randomly per node.
 - Keep node titles short. Put extra detail in `notes`.
+
+For a copy/paste prompt that works with external generators, see:
+
+```text
+docs/mental-map-generation-prompt.md
+```

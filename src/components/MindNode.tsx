@@ -32,7 +32,9 @@ function MindNodeComponent({ id, data, selected }: NodeProps<FlowMindNode>) {
       }}
     >
       <Handle id="target-left" type="target" position={Position.Left} className="mind-handle" />
+      <Handle id="source-left" type="source" position={Position.Left} className="mind-handle" />
       <Handle id="source-right" type="source" position={Position.Right} className="mind-handle" />
+      <Handle id="target-right" type="target" position={Position.Right} className="mind-handle" />
       <Handle
         id="target-top"
         type="target"
